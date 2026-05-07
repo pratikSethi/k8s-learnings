@@ -3,22 +3,372 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>K8s Learnings</title>
+    <title>K8s Learnings — Pratik Sethi</title>
     <style>
+        :root {
+            --bg: #0f0f1a;
+            --surface: #1a1a2e;
+            --border: #2a2a4a;
+            --text: #e8e8e8;
+            --muted: #94a3b8;
+            --accent: #326ce5;
+            --green: #4ade80;
+            --purple: #a78bfa;
+            --orange: #f59e0b;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: system-ui, -apple-system, sans-serif;
-            max-width: 600px;
-            margin: 80px auto;
-            padding: 0 20px;
-            text-align: center;
-            color: #333;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 40px 20px;
         }
-        h1 { color: #326ce5; }
-        p { color: #666; }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+        header p {
+            color: var(--muted);
+            font-size: 1rem;
+        }
+        .env-badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 4px 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        .week {
+            margin-bottom: 40px;
+        }
+        .week-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        .week-number {
+            background: var(--accent);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+        .week-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .chapters {
+            list-style: none;
+        }
+        .chapter {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            text-decoration: none;
+            color: var(--text);
+        }
+        .chapter:hover {
+            background: var(--surface);
+        }
+        .chapter-num {
+            font-size: 0.85rem;
+            color: var(--muted);
+            width: 30px;
+            flex-shrink: 0;
+            font-family: monospace;
+        }
+        .chapter-title {
+            flex: 1;
+        }
+        .chapter-status {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        .status-done {
+            background: #1a2e1a;
+            color: var(--green);
+        }
+        .status-wip {
+            background: #2e2a1a;
+            color: var(--orange);
+        }
+        .status-todo {
+            background: var(--surface);
+            color: var(--muted);
+        }
+        .diagrams-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+        .diagrams-section h2 {
+            margin-bottom: 20px;
+            color: var(--purple);
+        }
+        .diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        .diagram-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            text-decoration: none;
+            transition: border-color 0.2s;
+        }
+        .diagram-card:hover {
+            border-color: var(--purple);
+        }
+        .diagram-card img {
+            width: 100%;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .diagram-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
-    <h1>☸️ K8s Learnings</h1>
-    <p>GitHub Pages is working! This is served from <strong>pratiksethi.dev/k8s-learnings</strong></p>
+    <div class="container">
+        <header>
+            <h1>☸️ K8s Learnings</h1>
+            <p>Kubernetes from a developer's perspective — concepts, commands, and diagrams</p>
+            <span class="env-badge">🖥 Docker Desktop on Mac</span>
+        </header>
+
+        <!-- Week 1 -->
+        <section class="week">
+            <div class="week-header">
+                <span class="week-number">WEEK 1</span>
+                <span class="week-title">Foundations</span>
+            </div>
+            <ul class="chapters">
+                <li><a class="chapter" href="chapter.html?file=chapters/01-architecture.md">
+                    <span class="chapter-num">01</span>
+                    <span class="chapter-title">Kubernetes Architecture</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/02-declarative-vs-imperative.md">
+                    <span class="chapter-num">02</span>
+                    <span class="chapter-title">Declarative vs Imperative</span>
+                    <span class="chapter-status status-done">done</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/03-kubectl-essentials.md">
+                    <span class="chapter-num">03</span>
+                    <span class="chapter-title">kubectl Essentials</span>
+                    <span class="chapter-status status-done">done</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/04-pods.md">
+                    <span class="chapter-num">04</span>
+                    <span class="chapter-title">Pods</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/05-namespaces.md">
+                    <span class="chapter-num">05</span>
+                    <span class="chapter-title">Namespaces & Context</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+            </ul>
+        </section>
+
+        <!-- Week 2 -->
+        <section class="week">
+            <div class="week-header">
+                <span class="week-number">WEEK 2</span>
+                <span class="week-title">Workloads & Networking</span>
+            </div>
+            <ul class="chapters">
+                <li><a class="chapter" href="chapter.html?file=chapters/06-deployments.md">
+                    <span class="chapter-num">06</span>
+                    <span class="chapter-title">ReplicaSets & Deployments</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/07-services.md">
+                    <span class="chapter-num">07</span>
+                    <span class="chapter-title">Services</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/08-networking.md">
+                    <span class="chapter-num">08</span>
+                    <span class="chapter-title">Networking Deep Dive</span>
+                    <span class="chapter-status status-done">done</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/09-ingress.md">
+                    <span class="chapter-num">09</span>
+                    <span class="chapter-title">Ingress & Ingress Controllers</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/10-labels-selectors.md">
+                    <span class="chapter-num">10</span>
+                    <span class="chapter-title">Labels, Selectors & Annotations</span>
+                    <span class="chapter-status status-done">done</span>
+                </a></li>
+            </ul>
+        </section>
+
+        <!-- Week 3 -->
+        <section class="week">
+            <div class="week-header">
+                <span class="week-number">WEEK 3</span>
+                <span class="week-title">Configuration & Storage</span>
+            </div>
+            <ul class="chapters">
+                <li><a class="chapter" href="chapter.html?file=chapters/11-configmaps.md">
+                    <span class="chapter-num">11</span>
+                    <span class="chapter-title">ConfigMaps & Environment Variables</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/12-secrets.md">
+                    <span class="chapter-num">12</span>
+                    <span class="chapter-title">Secrets</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/13-volumes.md">
+                    <span class="chapter-num">13</span>
+                    <span class="chapter-title">Volumes (emptyDir, hostPath, PV, PVC)</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/14-storage-classes.md">
+                    <span class="chapter-num">14</span>
+                    <span class="chapter-title">StorageClasses & Dynamic Provisioning</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/15-jobs.md">
+                    <span class="chapter-num">15</span>
+                    <span class="chapter-title">Jobs & CronJobs</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+            </ul>
+        </section>
+
+        <!-- Week 4 -->
+        <section class="week">
+            <div class="week-header">
+                <span class="week-number">WEEK 4</span>
+                <span class="week-title">Operations & Observability</span>
+            </div>
+            <ul class="chapters">
+                <li><a class="chapter" href="chapter.html?file=chapters/16-health-probes.md">
+                    <span class="chapter-num">16</span>
+                    <span class="chapter-title">Health Probes (liveness, readiness, startup)</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/17-resource-management.md">
+                    <span class="chapter-num">17</span>
+                    <span class="chapter-title">Resource Management & QoS</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/18-rbac.md">
+                    <span class="chapter-num">18</span>
+                    <span class="chapter-title">RBAC</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/19-network-policies.md">
+                    <span class="chapter-num">19</span>
+                    <span class="chapter-title">Network Policies</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/20-workload-types.md">
+                    <span class="chapter-num">20</span>
+                    <span class="chapter-title">DaemonSets, StatefulSets & Operators</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+            </ul>
+        </section>
+
+        <!-- Week 5 -->
+        <section class="week">
+            <div class="week-header">
+                <span class="week-number">WEEK 5</span>
+                <span class="week-title">Advanced & Ecosystem</span>
+            </div>
+            <ul class="chapters">
+                <li><a class="chapter" href="chapter.html?file=chapters/21-crds.md">
+                    <span class="chapter-num">21</span>
+                    <span class="chapter-title">Custom Resource Definitions (CRDs)</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/22-controllers.md">
+                    <span class="chapter-num">22</span>
+                    <span class="chapter-title">Writing a Controller</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/23-helm.md">
+                    <span class="chapter-num">23</span>
+                    <span class="chapter-title">Helm Charts</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/24-kustomize.md">
+                    <span class="chapter-num">24</span>
+                    <span class="chapter-title">Kustomize</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+                <li><a class="chapter" href="chapter.html?file=chapters/25-gitops.md">
+                    <span class="chapter-num">25</span>
+                    <span class="chapter-title">GitOps & Putting It All Together</span>
+                    <span class="chapter-status status-todo">todo</span>
+                </a></li>
+            </ul>
+        </section>
+
+        <!-- Diagrams Section -->
+        <section class="diagrams-section">
+            <h2>📐 Diagrams & Visual References</h2>
+            <div class="diagram-grid">
+                <a class="diagram-card" href="assets/diagrams/reconciliation-loop.svg">
+                    <img src="assets/diagrams/reconciliation-loop.svg" alt="Reconciliation Loop"/>
+                    <p>Control Loop: Current State → Desired State</p>
+                </a>
+                <a class="diagram-card" href="assets/diagrams/connectivity-layers.svg">
+                    <img src="assets/diagrams/connectivity-layers.svg" alt="Connectivity Layers"/>
+                    <p>4 Levels of Network Connectivity</p>
+                </a>
+                <a class="diagram-card" href="assets/diagrams/ownership-cascade.svg">
+                    <img src="assets/diagrams/ownership-cascade.svg" alt="Ownership Cascade"/>
+                    <p>Resource Ownership & Self-Healing</p>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p>Built incrementally as I learn · <a href="https://pratiksethi.dev">pratiksethi.dev</a></p>
+        </footer>
+    </div>
 </body>
 </html>

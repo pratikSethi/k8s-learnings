@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 550" font-family="system-ui, -apple-system, sans-serif">
+  <!-- Background -->
+  <rect width="700" height="550" fill="#1a1a2e" rx="12"/>
+  
+  <!-- Title -->
+  <text x="350" y="35" text-anchor="middle" fill="#8b9dc3" font-size="12" letter-spacing="2">KUBERNETES NETWORKING</text>
+  <text x="350" y="62" text-anchor="middle" fill="#e8e8e8" font-size="18" font-weight="bold">4 Levels of Connectivity</text>
+
+  <!-- Level 1: Outside World -->
+  <rect x="50" y="90" width="600" height="80" rx="10" fill="#1e2a3a" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="60" y="95" width="80" height="20" rx="4" fill="#f59e0b"/>
+  <text x="100" y="109" text-anchor="middle" fill="#1a1a2e" font-size="10" font-weight="bold">LEVEL 1</text>
+  <text x="200" y="115" fill="#f59e0b" font-size="14" font-weight="bold">Outside World</text>
+  <text x="200" y="135" fill="#94a3b8" font-size="11">Your laptop, internet, external clients</text>
+  <text x="80" y="158" fill="#64748b" font-size="10" font-family="monospace">curl http://my-loadbalancer:80</text>
+  <text x="400" y="135" fill="#64748b" font-size="10">Access via: Ingress / LoadBalancer / NodePort</text>
+
+  <!-- Arrow down -->
+  <path d="M 350 170 L 350 190" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arrowOrange)"/>
+
+  <!-- Level 2: Node -->
+  <rect x="80" y="195" width="540" height="80" rx="10" fill="#1e2a3a" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="90" y="200" width="80" height="20" rx="4" fill="#3b82f6"/>
+  <text x="130" y="214" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">LEVEL 2</text>
+  <text x="230" y="220" fill="#3b82f6" font-size="14" font-weight="bold">Node</text>
+  <text x="230" y="240" fill="#94a3b8" font-size="11">EC2 instance / VM / Docker Desktop</text>
+  <text x="110" y="263" fill="#64748b" font-size="10" font-family="monospace">curl http://&lt;pod-ip&gt;:8080</text>
+  <text x="400" y="240" fill="#64748b" font-size="10">CNI network bridge (veth pairs)</text>
+  <text x="400" y="258" fill="#64748b" font-size="10" font-family="monospace">curl http://&lt;cluster-ip&gt;:8080</text>
+
+  <!-- Arrow down -->
+  <path d="M 350 275 L 350 295" stroke="#3b82f6" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+
+  <!-- Level 3: Pod -->
+  <rect x="110" y="300" width="480" height="80" rx="10" fill="#1e2a3a" stroke="#a78bfa" stroke-width="2"/>
+  <rect x="120" y="305" width="80" height="20" rx="4" fill="#a78bfa"/>
+  <text x="160" y="319" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">LEVEL 3</text>
+  <text x="260" y="325" fill="#a78bfa" font-size="14" font-weight="bold">Pod</text>
+  <text x="260" y="345" fill="#94a3b8" font-size="11">IP: 10.244.x.x (pod network)</text>
+  <text x="140" y="368" fill="#64748b" font-size="10" font-family="monospace">wget http://myservice:8080</text>
+  <text x="420" y="345" fill="#64748b" font-size="10">Uses K8s DNS for service discovery</text>
+  <text x="420" y="363" fill="#64748b" font-size="10" font-family="monospace">wget http://&lt;pod-ip&gt;:8080</text>
+
+  <!-- Arrow down -->
+  <path d="M 350 380 L 350 400" stroke="#a78bfa" stroke-width="2" fill="none" marker-end="url(#arrowPurple)"/>
+
+  <!-- Level 4: Container -->
+  <rect x="140" y="405" width="420" height="70" rx="10" fill="#1e2a3a" stroke="#4ade80" stroke-width="2"/>
+  <rect x="150" y="410" width="80" height="20" rx="4" fill="#4ade80"/>
+  <text x="190" y="424" text-anchor="middle" fill="#1a1a2e" font-size="10" font-weight="bold">LEVEL 4</text>
+  <text x="290" y="430" fill="#4ade80" font-size="14" font-weight="bold">Container</text>
+  <text x="290" y="450" fill="#94a3b8" font-size="11">Shares pod's network namespace</text>
+  <text x="170" y="465" fill="#64748b" font-size="10" font-family="monospace">curl http://localhost:8080</text>
+
+  <!-- Troubleshooting box -->
+  <rect x="50" y="495" width="600" height="40" rx="6" fill="#1a2e1a" stroke="#4ade80" stroke-width="0.5"/>
+  <text x="350" y="515" text-anchor="middle" fill="#4ade80" font-size="10">💡 When debugging: isolate which layer is broken by testing connectivity at each level</text>
+  <text x="350" y="528" text-anchor="middle" fill="#64748b" font-size="9">Outside fails → test node → test pod → test container (narrow down the problem)</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+</svg>

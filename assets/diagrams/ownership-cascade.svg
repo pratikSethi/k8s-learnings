@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" font-family="system-ui, -apple-system, sans-serif">
+  <!-- Background -->
+  <rect width="700" height="420" fill="#1a1a2e" rx="12"/>
+  
+  <!-- Title -->
+  <text x="350" y="35" text-anchor="middle" fill="#8b9dc3" font-size="12" letter-spacing="2">RESOURCE OWNERSHIP</text>
+  <text x="350" y="62" text-anchor="middle" fill="#e8e8e8" font-size="18" font-weight="bold">Cascade Delete &amp; Self-Healing</text>
+
+  <!-- Left side: Cascade Delete -->
+  <text x="190" y="95" text-anchor="middle" fill="#e74c3c" font-size="13" font-weight="bold">kubectl delete deployment myapp</text>
+
+  <!-- Deployment -->
+  <rect x="120" y="110" width="140" height="45" rx="8" fill="#3a2020" stroke="#e74c3c" stroke-width="2"/>
+  <text x="190" y="130" text-anchor="middle" fill="#e74c3c" font-size="10">DEPLOYMENT</text>
+  <text x="190" y="146" text-anchor="middle" fill="#e8e8e8" font-size="12" font-weight="bold">myapp ✕</text>
+
+  <!-- Arrow -->
+  <path d="M 190 155 L 190 175" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+  <text x="210" y="168" fill="#e74c3c" font-size="9">cascades</text>
+
+  <!-- ReplicaSet -->
+  <rect x="120" y="180" width="140" height="45" rx="8" fill="#3a2020" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="190" y="200" text-anchor="middle" fill="#e74c3c" font-size="10">REPLICASET</text>
+  <text x="190" y="216" text-anchor="middle" fill="#e8e8e8" font-size="12">myapp-7d9f ✕</text>
+
+  <!-- Arrow -->
+  <path d="M 190 225 L 190 245" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+  <text x="210" y="238" fill="#e74c3c" font-size="9">cascades</text>
+
+  <!-- Pods -->
+  <rect x="70" y="250" width="80" height="40" rx="6" fill="#3a2020" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="110" y="275" text-anchor="middle" fill="#e74c3c" font-size="11">Pod 1 ✕</text>
+
+  <rect x="160" y="250" width="80" height="40" rx="6" fill="#3a2020" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="200" y="275" text-anchor="middle" fill="#e74c3c" font-size="11">Pod 2 ✕</text>
+
+  <rect x="250" y="250" width="80" height="40" rx="6" fill="#3a2020" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="290" y="275" text-anchor="middle" fill="#e74c3c" font-size="11">Pod 3 ✕</text>
+
+  <!-- Divider -->
+  <line x1="380" y1="90" x2="380" y2="380" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- Right side: Self-Healing -->
+  <text x="540" y="95" text-anchor="middle" fill="#4ade80" font-size="13" font-weight="bold">kubectl delete pod mypod-abc</text>
+
+  <!-- Deployment (stays) -->
+  <rect x="470" y="110" width="140" height="45" rx="8" fill="#1e2a3a" stroke="#4ade80" stroke-width="2"/>
+  <text x="540" y="130" text-anchor="middle" fill="#4ade80" font-size="10">DEPLOYMENT</text>
+  <text x="540" y="146" text-anchor="middle" fill="#e8e8e8" font-size="12" font-weight="bold">myapp ✓</text>
+
+  <!-- Arrow -->
+  <path d="M 540 155 L 540 175" stroke="#4ade80" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+
+  <!-- ReplicaSet (stays) -->
+  <rect x="470" y="180" width="140" height="45" rx="8" fill="#1e2a3a" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="540" y="200" text-anchor="middle" fill="#4ade80" font-size="10">REPLICASET</text>
+  <text x="540" y="216" text-anchor="middle" fill="#e8e8e8" font-size="12">myapp-7d9f ✓</text>
+
+  <!-- Arrow -->
+  <path d="M 540 225 L 540 245" stroke="#4ade80" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  <text x="565" y="238" fill="#4ade80" font-size="9">notices &amp; recreates</text>
+
+  <!-- Pods -->
+  <rect x="420" y="250" width="80" height="40" rx="6" fill="#2d4a3e" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="460" y="275" text-anchor="middle" fill="#4ade80" font-size="11">Pod 1 ✓</text>
+
+  <rect x="510" y="250" width="80" height="40" rx="6" fill="#2d4a3e" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="550" y="275" text-anchor="middle" fill="#4ade80" font-size="11">Pod 2 ✓</text>
+
+  <rect x="600" y="250" width="80" height="40" rx="6" fill="#1e3a2a" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="640" y="270" text-anchor="middle" fill="#f59e0b" font-size="10">Pod 3</text>
+  <text x="640" y="283" text-anchor="middle" fill="#f59e0b" font-size="8">RECREATED</text>
+
+  <!-- Key insight boxes -->
+  <rect x="50" y="320" width="280" height="45" rx="6" fill="#2a1a1a" stroke="#e74c3c" stroke-width="0.5"/>
+  <text x="190" y="340" text-anchor="middle" fill="#e74c3c" font-size="10" font-weight="bold">Delete at the top → everything dies</text>
+  <text x="190" y="356" text-anchor="middle" fill="#94a3b8" font-size="9">ownerReferences chain triggers garbage collection</text>
+
+  <rect x="370" y="320" width="280" height="45" rx="6" fill="#1a2e1a" stroke="#4ade80" stroke-width="0.5"/>
+  <text x="510" y="340" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="bold">Delete a pod → it comes back</text>
+  <text x="510" y="356" text-anchor="middle" fill="#94a3b8" font-size="9">ReplicaSet reconciles: desired=3, actual=2 → create 1</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="100" y="380" width="500" height="28" rx="4" fill="#1a2e1a" stroke="#4ade80" stroke-width="0.5"/>
+  <text x="350" y="399" text-anchor="middle" fill="#4ade80" font-size="10">💡 To kill everything: delete the top-level owner. To test resilience: delete a pod and watch it heal.</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowRed" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#e74c3c"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#4ade80"/>
+    </marker>
+  </defs>
+</svg>
